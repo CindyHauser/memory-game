@@ -1,10 +1,13 @@
 @use '../abstract/mixins' as mx;
 @use '../abstract/variables' as var;
 
+button {
+    font-family: 'redrose-bold', sans-serif;    
+}
+
 .home_btn {
     width: 250px;
     height: 98px;
-    font-family: 'redrose-bold', sans-serif;
     background-color: var.$button-yellow;
     font-size: 2.5rem;
     @include mx.flex-center($direction: row);
