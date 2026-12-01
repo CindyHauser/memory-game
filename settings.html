@@ -25,13 +25,13 @@
                         <img src="/assets/game_settings/game_themes_palette.png" alt="color palette">
                         <span>Game themes</span>
                     </legend>
-                    <label>
-                        <input type="radio" name="theme" value="code" checked>
+                    <label id="codeThemeLabel">
+                        <input type="radio" id="codeTheme" name="theme" value="code" checked>
                         Code vibes theme
                         <img src="/assets/game_settings/line_hover_checked.png" alt="">
                     </label>
-                    <label>
-                        <input type="radio" name="theme" value="food">
+                    <label id="foodThemeLabel">
+                        <input type="radio" id="foodTheme" name="theme" value="food">
                         Foods theme
                         <img src="/assets/game_settings/line_hover_checked.png" alt="">
                     </label>
@@ -79,14 +79,14 @@
             </section>
 
             <section class="settings_preview">
-                <img src="/assets/game_settings/code_vibes_theme.png" alt="Code Vibe Theme Preview">
+                <img id="themePreview" src="/assets/game_settings/code_vibes_theme.png" alt="Code Vibe Theme Preview">
                 <div class="settings_preview__footer">
-                    <span>Game Theme</span>
+                    <span id="selectedTheme">Game Theme</span>
                     <img src="/assets/game_settings/yellow_slash.png" alt="">
-                    <span>Player</span>
+                    <span id="selectedPlayer">Player</span>
                     <img src="/assets/game_settings/yellow_slash.png" alt="">
-                    <span>Board Size</span>
-                    <button id="startGameBtn">
+                    <span id="selectedBoardSize">Board Size</span>
+                    <button type="submit" id="startGameBtn">
                         <img src="/assets/game_settings/start_to_play.png" alt="">
                         Start
                     </button>
