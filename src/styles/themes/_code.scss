@@ -1,0 +1,83 @@
+@use '../abstract/variables' as var;
+@use '../abstract/mixins' as mx;
+
+.body-theme-code {
+    .content-wrapper-memory {
+        @include mx.content-wrapper;
+        background-color: var.$dark-green-color;
+        padding-top: 2.56rem;
+    }
+
+    .memory-header {
+        height: 62px;
+
+        &__current-player {
+            font-family: 'redrose';
+            color: white;
+            font-size: 1.625rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            &-icon {
+                display: inline-block;
+                height: 18px;
+                width: 24px;
+                background-image: url('/assets/themes/code/code_blue_player.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+        }
+
+        &__exit,
+        &__score {
+            height: 62px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #415652;
+        }
+
+        &__exit {
+            border: solid;
+            border-color: #4DD5BC;
+            color: white;
+            width: 207px;
+            gap: 0.625rem;
+        }
+
+        &__score {
+            width: 292px;
+            font-family: 'redrose-bold';
+            gap: 1.25rem;
+
+            &-blue-icon,
+            &-orange-icon {
+                display: inline-block;
+                height: 20px;
+                width: 24px;
+                background-repeat: no-repeat;
+                background-size: contain;
+            }
+
+            &-blue-icon {
+                background-image: url('/assets/themes/code/code_blue_player.png');
+            }
+
+            &-orange-icon {
+                background-image: url('/assets/themes/code/code_orange_player.png');
+            }
+
+            &-blue-name,
+            &-blue-points {
+                color: #2BB1FF;
+            }
+
+            &-orange-name,
+            &-orange-points {
+                color: #F58E39;
+            }
+        }
+    }
+}

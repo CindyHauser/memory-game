@@ -1,16 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory</title>
 </head>
-<body>
+
+<body class="memory-page body-theme-code">
 
     <div class="content-wrapper-memory">
 
+        <header class="memory-header">
+            <div class="memory-header__score">
+
+                <div class="memory-header__score-blue">
+                    <span class="memory-header__score-blue-icon"></span>
+                    <span class="memory-header__score-blue-name">Blue</span>
+                    <span class="memory-header__score-blue-points">0</span>
+                </div>
+                <div class="memory-header__score-orange">
+                    <span class="memory-header__score-orange-icon"></span>
+                    <span class="memory-header__score-orange-name">Orange</span>
+                    <span class="memory-header__score-orange-points">0</span>
+                </div>
+
+            </div>
+            <div class="memory-header__current-player">
+                <span>Current Player:</span><span class="memory-header__current-player-icon"></span>
+            </div>
+            <button class="memory-header__exit">
+                <img src="/assets/themes/move_item.svg" alt="">
+                Exit Game
+            </button>
+        </header>
+
+        <main>
+
+        </main>
+
     </div>
-    
+
     <script type="module" src="/src/main.ts"></script>
 </body>
+
 </html>

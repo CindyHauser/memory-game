@@ -1,0 +1,10 @@
+@use '../abstract/variables' as var;
+@use '../abstract/mixins' as mx;
+
+.body-theme-food {
+    .content-wrapper-memory {
+        @include mx.content-wrapper;
+        background-color: white;
+        padding-top: 0.625rem;
+    }
+}
