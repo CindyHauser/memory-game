@@ -12,12 +12,12 @@
         height: 62px;
 
         &__current-player {
-            font-family: 'redrose';
+            font-family: 'redrose', sans-serif;
             color: white;
             font-size: 1.625rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 0.5rem;
 
             &-icon {
                 display: inline-block;
@@ -45,6 +45,10 @@
             color: white;
             width: 207px;
             gap: 0.625rem;
+
+            &-orange {
+                display: none;
+            }
         }
 
         &__score {

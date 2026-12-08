@@ -7,4 +7,101 @@
         background-color: white;
         padding-top: 0.625rem;
     }
+
+    .memory-header {
+        height: 102px;
+        background-color: #F0E5D9;
+        border-radius: 10px;
+        padding-inline: 24px;
+
+        &__current-player {
+            font-family: 'klee-one-semibold', sans-serif;
+            color: #A45212;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.125rem;
+
+            &-icon {
+                display: inline-block;
+                height: 40px;
+                width: 40px;
+                background-image: url('/assets/themes/food/current_player-blue.svg');
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+        }
+
+        &__exit,
+        &__score {
+            font-family: 'delius-unicase-bold', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            border-radius: 10px;
+        }
+
+        &__exit {
+            font-size: 1rem;
+            height: 46px;
+            border: solid;
+            border-color: #F3832D;
+            color: #F3832D;
+            width: 173px;
+            gap: 0.625rem;
+
+            &-blue {
+                display: none;
+            }
+
+            >img {
+                height: 16px;
+            }
+        }
+
+        &__score {
+            font-size: 1.875rem;
+            height: 54px;
+            width: 159px;
+            gap: 2.5rem;
+
+            &-blue, 
+            &-orange {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            &-blue-icon,
+            &-orange-icon {
+                display: inline-block;
+                height: 25px;
+                width: 20px;
+                background-repeat: no-repeat;
+                background-size: contain;
+            }
+
+            &-blue-icon {
+                background-image: url('/assets/themes/food/food_blue_player.svg');
+            }
+
+            &-orange-icon {
+                background-image: url('/assets/themes/food/food_orange_player.svg');
+            }
+
+            &-blue-points {
+                color: #097FC5;
+            }
+
+            &-orange-points {
+                color: #EA6900;
+            }
+
+            &-blue-name, 
+            &-orange-name {
+                display: none;
+            }
+        }
+    }
 }
