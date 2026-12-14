@@ -11,3 +11,55 @@
     align-items: center;
     justify-content: space-between;
 }
+
+#gameBoard {
+    margin-top: 3.375rem;
+    display: grid;
+    gap: 0.5rem;
+    justify-content: center;
+
+    &.grid-4 {
+        grid-template-columns: repeat(4, 120px);
+    }
+
+    &.grid-6 {
+        grid-template-columns: repeat(6, 120px);
+    }
+}
+
+.card {
+    height: 120px;
+    aspect-ratio: 1 / 1;
+    border: none;
+    background-color: transparent;
+
+    &__inner {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        transform-style: preserve-3d;
+        transition: all 300ms ease-in-out;
+    }
+
+    &__face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        overflow: hidden;
+        transform: rotateY(180deg);
+
+        >img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &--back {
+            transform: rotateY(0);
+        }
+    }
+
+    &.is-flipped .card__inner {
+        transform: rotateY(180deg);
+    }
+}

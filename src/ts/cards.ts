@@ -1,6 +1,6 @@
 type Theme = 'food' | 'code';
 type Player = 'orange' | 'blue';
-type BoardSize = 16 | 24 | 32;
+type BoardSize = 16 | 24 | 36;
 
 export interface GameSettings {
     theme: Theme;
@@ -55,7 +55,7 @@ export function getGameSettings(): GameSettings | null {
     const player: string | null = localStorage.getItem('player');
     const boardSize: string | null = localStorage.getItem('boardSize');
     if ((theme !== 'food' && theme !== 'code') || (player !== 'blue' && player !== 'orange') ||
-        (boardSize !== '16' && boardSize !== '24' && boardSize !== '32')) {
+        (boardSize !== '16' && boardSize !== '24' && boardSize !== '36')) {
         return null;
     }
     return {
@@ -91,7 +91,7 @@ function shuffleCards(cards: string[]): void {
     }
 }
 
-function createCards(): string[] | null {
+export function createCards(): string[] | null {
     const cardNumber: BoardSize | null = getCardsForBoardSize();
     if (!cardNumber) return null;
     const uniqueCardNumber: number = cardNumber / 2;
@@ -102,11 +102,59 @@ function createCards(): string[] | null {
     return createCardPairs(selectedCards);
 }
 
-function createCardPairs(cards: string[]): string[] {
+export function createCardPairs(cards: string[]): string[] {
     const gameCards: string[] = [];
     cards.forEach((card: string): void => {
         gameCards.push(card, card);
     });
     shuffleCards(gameCards);
     return gameCards;
+}
+
+function createCardFace(imagePath: string, isBack: boolean): HTMLDivElement {
+    const cardFace: HTMLDivElement = document.createElement('div');
+    cardFace.classList.add('card__face');
+    if (isBack) cardFace.classList.add('card__face--back');
+    const cardImage: HTMLImageElement = document.createElement('img');
+    cardImage.src = imagePath;
+    cardFace.appendChild(cardImage);
+    return cardFace;
+}
+
+export function renderCards(): void {
+    const gameBoard: HTMLElement | null = document.getElementById('gameBoard');
+    if (!gameBoard) return;
+    const cards: string[] | null = createCards();
+    if (!cards) return;
+    const settings: GameSettings | null = getGameSettings();
+    if (!settings) return;
+    gameBoard.classList.add(settings.boardSize === 16 ? 'grid-4' : 'grid-6');
+    const backsidePath: string = settings.theme === 'food'
+        ? '/assets/themes/food/card_food_backside.png'
+        : '/assets/themes/code/card_code_backside.png';
+    cards.forEach((card: string): void => {
+        const cardElement: HTMLButtonElement = document.createElement('button');
+        cardElement.type = 'button';
+        cardElement.classList.add('card');
+        const cardInner: HTMLDivElement = document.createElement('div');
+        cardInner.classList.add('card__inner');
+        const cardFace: HTMLDivElement = createCardFace(card, false);
+        cardInner.appendChild(cardFace);
+        cardElement.appendChild(cardInner);
+        const cardBackside: HTMLDivElement = createCardFace(backsidePath, true);
+        cardInner.appendChild(cardBackside);
+        gameBoard.appendChild(cardElement);
+    })
+    flipCard(gameBoard);
+}
+
+function flipCard(gameBoard: HTMLElement): void {
+    if (gameBoard) {
+        gameBoard.addEventListener('click', e => {
+            const card: HTMLButtonElement | null =
+                (e.target as HTMLElement).closest(".card") as HTMLButtonElement | null;
+            if (!card) return;
+            card.classList.toggle('is-flipped');
+        })
+    }
 }
