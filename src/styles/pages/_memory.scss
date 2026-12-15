@@ -62,4 +62,8 @@
     &.is-flipped .card__inner {
         transform: rotateY(180deg);
     }
+
+    &.is-matched {
+        pointer-events: none;
+    }
 }

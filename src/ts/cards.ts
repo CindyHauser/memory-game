@@ -1,3 +1,6 @@
+let flippedCards: HTMLButtonElement[] = [];
+let lockBoard: boolean = false;
+
 type Theme = 'food' | 'code';
 type Player = 'orange' | 'blue';
 type BoardSize = 16 | 24 | 36;
@@ -121,6 +124,21 @@ function createCardFace(imagePath: string, isBack: boolean): HTMLDivElement {
     return cardFace;
 }
 
+function createCardElement(card: string, backsidePath: string): HTMLButtonElement {
+    const cardElement: HTMLButtonElement = document.createElement('button');
+    cardElement.type = 'button';
+    cardElement.classList.add('card');
+    cardElement.dataset.card = card;
+    const cardInner: HTMLDivElement = document.createElement('div');
+    cardInner.classList.add('card__inner');
+    const cardFace: HTMLDivElement = createCardFace(card, false);
+    const cardBackside: HTMLDivElement = createCardFace(backsidePath, true);
+    cardInner.appendChild(cardFace);
+    cardInner.appendChild(cardBackside);
+    cardElement.appendChild(cardInner);
+    return cardElement;
+}
+
 export function renderCards(): void {
     const gameBoard: HTMLElement | null = document.getElementById('gameBoard');
     if (!gameBoard) return;
@@ -130,31 +148,53 @@ export function renderCards(): void {
     if (!settings) return;
     gameBoard.classList.add(settings.boardSize === 16 ? 'grid-4' : 'grid-6');
     const backsidePath: string = settings.theme === 'food'
-        ? '/assets/themes/food/card_food_backside.png'
-        : '/assets/themes/code/card_code_backside.png';
+        ? '/assets/themes/food/card_food_backside.png' : '/assets/themes/code/card_code_backside.png';
     cards.forEach((card: string): void => {
-        const cardElement: HTMLButtonElement = document.createElement('button');
-        cardElement.type = 'button';
-        cardElement.classList.add('card');
-        const cardInner: HTMLDivElement = document.createElement('div');
-        cardInner.classList.add('card__inner');
-        const cardFace: HTMLDivElement = createCardFace(card, false);
-        cardInner.appendChild(cardFace);
-        cardElement.appendChild(cardInner);
-        const cardBackside: HTMLDivElement = createCardFace(backsidePath, true);
-        cardInner.appendChild(cardBackside);
-        gameBoard.appendChild(cardElement);
+        gameBoard.appendChild(createCardElement(card, backsidePath));
     })
     flipCard(gameBoard);
 }
 
 function flipCard(gameBoard: HTMLElement): void {
-    if (gameBoard) {
-        gameBoard.addEventListener('click', e => {
-            const card: HTMLButtonElement | null =
-                (e.target as HTMLElement).closest(".card") as HTMLButtonElement | null;
-            if (!card) return;
-            card.classList.toggle('is-flipped');
-        })
+    gameBoard.addEventListener('click', handleCardClick);
+}
+
+function handleCardClick(e: MouseEvent): void {
+    if (lockBoard) return;
+    const card: HTMLButtonElement | null =
+        (e.target as HTMLElement).closest(".card") as HTMLButtonElement | null;
+    if (!card) return;
+    if (card.classList.contains('is-flipped')) return;
+    flippedCards.push(card);
+    card.classList.add('is-flipped');
+    if (flippedCards.length === 2) {
+        lockBoard = true;
+        compareCards();
     }
+}
+
+function compareCards(): void {
+    const firstCardPath: string | undefined = flippedCards[0].dataset.card;
+    const secondCardPath: string | undefined = flippedCards[1].dataset.card;
+    if (firstCardPath === secondCardPath) {
+        matchedCards();
+    } else {
+        notMatchedCards();
+    }
+}
+
+function matchedCards(): void {
+    flippedCards[0].classList.add('is-matched');
+    flippedCards[1].classList.add('is-matched');
+    flippedCards = [];
+    lockBoard = false;
+}
+
+function notMatchedCards(): void {
+    setTimeout(() => {
+        flippedCards[0].classList.remove('is-flipped');
+        flippedCards[1].classList.remove('is-flipped');
+        flippedCards = [];
+        lockBoard = false;
+    }, 600);
 }
