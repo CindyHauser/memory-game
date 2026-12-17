@@ -26,9 +26,16 @@
                 display: inline-block;
                 height: 40px;
                 width: 40px;
-                background-image: url('/assets/themes/food/current_player-blue.svg');
                 background-size: contain;
                 background-repeat: no-repeat;
+
+                &.player-blue {
+                    background-image: url('/assets/themes/food/current_player-blue.svg');
+                }
+
+                &.player-orange {
+                    background-image: url('/assets/themes/food/current_player-orange.svg');
+                }
             }
         }
 
@@ -66,7 +73,7 @@
             width: 159px;
             gap: 2.5rem;
 
-            &-blue, 
+            &-blue,
             &-orange {
                 display: flex;
                 align-items: center;
@@ -98,7 +105,7 @@
                 color: #EA6900;
             }
 
-            &-blue-name, 
+            &-blue-name,
             &-orange-name {
                 display: none;
             }

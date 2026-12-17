@@ -1,5 +1,8 @@
 let flippedCards: HTMLButtonElement[] = [];
 let lockBoard: boolean = false;
+let currentPlayer: Player = getGameSettings()?.player ?? 'blue';
+let blueScore: number = 0;
+let orangeScore: number = 0;
 
 type Theme = 'food' | 'code';
 type Player = 'orange' | 'blue';
@@ -156,6 +159,7 @@ export function renderCards(): void {
 }
 
 function flipCard(gameBoard: HTMLElement): void {
+    updateCurrentPlayerDisplay();
     gameBoard.addEventListener('click', handleCardClick);
 }
 
@@ -184,6 +188,12 @@ function compareCards(): void {
 }
 
 function matchedCards(): void {
+    if (currentPlayer === 'blue') {
+        blueScore++;
+    } else {
+        orangeScore++;
+    }
+    updateScoreDisplay();
     flippedCards[0].classList.add('is-matched');
     flippedCards[1].classList.add('is-matched');
     flippedCards = [];
@@ -196,5 +206,32 @@ function notMatchedCards(): void {
         flippedCards[1].classList.remove('is-flipped');
         flippedCards = [];
         lockBoard = false;
+        switchPlayer();
     }, 600);
+}
+
+//Spieler- und Punktefunktionen:
+
+function switchPlayer(): void {
+    if (currentPlayer === 'blue') {
+        currentPlayer = 'orange';
+    } else {
+        currentPlayer = 'blue';
+    }
+    updateCurrentPlayerDisplay();
+}
+
+function updateCurrentPlayerDisplay(): void {
+    const playerIcon: HTMLElement | null = document.querySelector('.memory-header__current-player-icon');
+    if (!playerIcon) return;
+    playerIcon.classList.remove('player-blue', 'player-orange');
+    playerIcon.classList.add(`player-${currentPlayer}`);
+}
+
+function updateScoreDisplay(): void {
+    const bluePoints: HTMLElement | null = document.querySelector('.memory-header__score-blue-points');
+    const orangePoints: HTMLElement | null = document.querySelector('.memory-header__score-orange-points');
+    if (!bluePoints || !orangePoints) return;
+    bluePoints.textContent = blueScore.toString();
+    orangePoints.textContent = orangeScore.toString();
 }

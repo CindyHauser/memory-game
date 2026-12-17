@@ -23,9 +23,16 @@
                 display: inline-block;
                 height: 18px;
                 width: 24px;
-                background-image: url('/assets/themes/code/code_blue_player.png');
                 background-size: contain;
                 background-repeat: no-repeat;
+
+                &.player-blue {
+                    background-image: url('/assets/themes/code/code_blue_player.png');
+                }
+
+                &.player-orange {
+                    background-image: url('/assets/themes/code/code_orange_player.png');
+                }
             }
         }
 
