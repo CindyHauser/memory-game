@@ -1,6 +1,8 @@
 import './styles/styles.scss'
 import { startGame, initThemePreview, updateSettingsSummary, initSettingsSummary } from './ts/settings';
 import { getGameSettings, renderCards, type GameSettings } from './ts/cards';
+import { flipCard } from './ts/game';
+import { initGameOverPage } from './ts/game-over';
 
 function initSettingsPage(): void {
     const startButton: HTMLElement | null = document.getElementById('startGameBtn');
@@ -12,9 +14,9 @@ function initSettingsPage(): void {
 }
 
 function initMemoryPage(): void {
-    const gameBoard: HTMLElement | null = document.getElementById('gameBoard');
+    const gameBoard: HTMLElement | null = renderCards();
     if (!gameBoard) return;
-    renderCards();
+    flipCard(gameBoard);    
 }
 
 function initTheme(): void {
@@ -23,6 +25,13 @@ function initTheme(): void {
     document.body.classList.add(`body-theme-${settings.theme}`);
 }
 
-// initTheme();
+function initGameOver(): void {
+    const gameOverPage: HTMLElement | null = document.querySelector('.game-over');
+    if (!gameOverPage) return;
+    initGameOverPage();
+}
+
+initTheme();
 initSettingsPage();
 initMemoryPage();
+initGameOver();

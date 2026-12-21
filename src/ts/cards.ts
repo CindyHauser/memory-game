@@ -1,11 +1,5 @@
-let flippedCards: HTMLButtonElement[] = [];
-let lockBoard: boolean = false;
-let currentPlayer: Player = getGameSettings()?.player ?? 'blue';
-let blueScore: number = 0;
-let orangeScore: number = 0;
-
 type Theme = 'food' | 'code';
-type Player = 'orange' | 'blue';
+export type Player = 'orange' | 'blue';
 type BoardSize = 16 | 24 | 36;
 
 export interface GameSettings {
@@ -142,96 +136,18 @@ function createCardElement(card: string, backsidePath: string): HTMLButtonElemen
     return cardElement;
 }
 
-export function renderCards(): void {
+export function renderCards(): HTMLElement | null {
     const gameBoard: HTMLElement | null = document.getElementById('gameBoard');
-    if (!gameBoard) return;
+    if (!gameBoard) return null;
     const cards: string[] | null = createCards();
-    if (!cards) return;
+    if (!cards) return null;
     const settings: GameSettings | null = getGameSettings();
-    if (!settings) return;
+    if (!settings) return null;
     gameBoard.classList.add(settings.boardSize === 16 ? 'grid-4' : 'grid-6');
     const backsidePath: string = settings.theme === 'food'
         ? '/assets/themes/food/card_food_backside.png' : '/assets/themes/code/card_code_backside.png';
     cards.forEach((card: string): void => {
         gameBoard.appendChild(createCardElement(card, backsidePath));
     })
-    flipCard(gameBoard);
-}
-
-function flipCard(gameBoard: HTMLElement): void {
-    updateCurrentPlayerDisplay();
-    gameBoard.addEventListener('click', handleCardClick);
-}
-
-function handleCardClick(e: MouseEvent): void {
-    if (lockBoard) return;
-    const card: HTMLButtonElement | null =
-        (e.target as HTMLElement).closest(".card") as HTMLButtonElement | null;
-    if (!card) return;
-    if (card.classList.contains('is-flipped')) return;
-    flippedCards.push(card);
-    card.classList.add('is-flipped');
-    if (flippedCards.length === 2) {
-        lockBoard = true;
-        compareCards();
-    }
-}
-
-function compareCards(): void {
-    const firstCardPath: string | undefined = flippedCards[0].dataset.card;
-    const secondCardPath: string | undefined = flippedCards[1].dataset.card;
-    if (firstCardPath === secondCardPath) {
-        matchedCards();
-    } else {
-        notMatchedCards();
-    }
-}
-
-function matchedCards(): void {
-    if (currentPlayer === 'blue') {
-        blueScore++;
-    } else {
-        orangeScore++;
-    }
-    updateScoreDisplay();
-    flippedCards[0].classList.add('is-matched');
-    flippedCards[1].classList.add('is-matched');
-    flippedCards = [];
-    lockBoard = false;
-}
-
-function notMatchedCards(): void {
-    setTimeout(() => {
-        flippedCards[0].classList.remove('is-flipped');
-        flippedCards[1].classList.remove('is-flipped');
-        flippedCards = [];
-        lockBoard = false;
-        switchPlayer();
-    }, 600);
-}
-
-//Spieler- und Punktefunktionen:
-
-function switchPlayer(): void {
-    if (currentPlayer === 'blue') {
-        currentPlayer = 'orange';
-    } else {
-        currentPlayer = 'blue';
-    }
-    updateCurrentPlayerDisplay();
-}
-
-function updateCurrentPlayerDisplay(): void {
-    const playerIcon: HTMLElement | null = document.querySelector('.memory-header__current-player-icon');
-    if (!playerIcon) return;
-    playerIcon.classList.remove('player-blue', 'player-orange');
-    playerIcon.classList.add(`player-${currentPlayer}`);
-}
-
-function updateScoreDisplay(): void {
-    const bluePoints: HTMLElement | null = document.querySelector('.memory-header__score-blue-points');
-    const orangePoints: HTMLElement | null = document.querySelector('.memory-header__score-orange-points');
-    if (!bluePoints || !orangePoints) return;
-    bluePoints.textContent = blueScore.toString();
-    orangePoints.textContent = orangeScore.toString();
+    return gameBoard;
 }
