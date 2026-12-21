@@ -2,6 +2,10 @@
 @use '../abstract/mixins' as mx;
 
 .body-theme-code {
+    &.game-over-body {
+        background-color: var.$dark-green-color;
+    }
+
     .content-wrapper-memory {
         @include mx.content-wrapper;
         background-color: var.$dark-green-color;
@@ -89,6 +93,24 @@
             &-orange-points {
                 color: #F58E39;
             }
+        }
+    }
+
+    .game-over {
+
+        &__h1 {
+            font-size: 8rem;
+            color: var.$headline-game-over;
+            font-family: 'redrose-bold', sans-serif;
+            text-shadow: -3px -1px 0px #B6EDE4;
+            margin-bottom: 8rem;
+        }
+
+        &__h2 {
+            font-size: 1.625rem;
+            font-family: 'redrose', sans-serif;
+            color: white;
+            margin-bottom: 1.5rem;
         }
     }
 }

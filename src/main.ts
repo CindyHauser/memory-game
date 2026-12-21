@@ -14,11 +14,15 @@ function initSettingsPage(): void {
 function initMemoryPage(): void {
     const gameBoard: HTMLElement | null = document.getElementById('gameBoard');
     if (!gameBoard) return;
-    const settings: GameSettings | null = getGameSettings();
-    if (!settings) return;
-    document.body.classList.add(`body-theme-${settings.theme}`);
     renderCards();
 }
 
+function initTheme(): void {
+    const settings: GameSettings | null = getGameSettings();
+    if (!settings) return;
+    document.body.classList.add(`body-theme-${settings.theme}`);
+}
+
+// initTheme();
 initSettingsPage();
 initMemoryPage();
